@@ -6,11 +6,20 @@ A map of the Pune Metro as it stands in December 2026, plus the corridors the ci
 
 - **Running today:** Purple, Aqua and Pink lines, about 56 km, meeting at District Court. Only the Purple Line goes underground (Shivaji Nagar to Swargate).
 - **Being built or planned:** extensions to Nigdi, Katraj, Chandani Chowk and Wagholi, the approved Orange Line (Khadakwasla to Kharadi, with spurs to Warje, Loni Kalbhor and Saswad Road), and Line 5 (Nigdi to Chakan, DPR stage). About 173 km in all, including what runs today.
-- **Needed, in red:** about 217 km more. Links to Lohegaon airport, the Purandar IT park and airport, Kondhwa and Undri, Vishrantwadi and Alandi Road, Ravet and Dehu Road, Talawade and Chakan MIDC, a second line into Hinjawadi, a western spine from SNDT via Law College Road and SB Road to University Chowk, and an inner ring along the HCMTR. Hollow lines show sections suggested to run underground.
+- **Needed, dash-dot:** about 215 km more, grouped into whole lines:
+  - **Yellow Line:** Dehu Road, Ravet, Aundh, University Chowk, SB Road and Law College Road to SNDT.
+  - **Green Line:** Alandi, Dhanori, Vishrantwadi, District Court, Camp and Kondhwa to Yewalewadi, with a branch to NIBM and Undri.
+  - **Blue Line:** Balewadi Phata down the western bypass to Chandani Chowk, Warje and Katraj, then east via Undri to Shewalewadi.
+  - **Red Line:** an inner ring along the HCMTR.
+  - **Extensions:** Aqua to Lohegaon airport and to Hinjawadi via Pirangut, Orange to the Purandar IT park and airport, and Line 5 (brown) via Talawade.
+
+  Hollow lines show sections suggested to run underground.
 
 Altogether, a network of roughly 390 km.
 
 ## Interactive version
+
+Includes a journey planner: search an address or drop pins A and B on the map, and it shows which lines to take, where to change, and the door-to-door time today, once planned lines open, and with the needed links, compared with peak-hour road time.
 
 Tip: add `#poster` to the page address (for example `.../pune-metro-map/#poster`) for a full-window view with bigger lines and every station named, ready for a screenshot.
 
