@@ -5,24 +5,24 @@
 A map of the Pune Metro as it stands in December 2026, plus the corridors the city still needs.
 
 - **Running today:** Purple, Aqua and Pink lines, about 56 km, meeting at District Court. Only the Purple Line goes underground (Shivaji Nagar to Swargate).
-- **Being built or planned:** extensions to Nigdi, Katraj, Chandani Chowk and Wagholi, the approved Orange Line (Khadakwasla to Kharadi, with spurs to Warje, Loni Kalbhor and Saswad Road), and Line 5 (Nigdi to Chakan, DPR stage). About 173 km in all, including what runs today.
-- **Needed metro, dash-dot:** about 186 km more, grouped into whole lines:
-  - **Yellow Line:** Dehu Road, Ravet, Aundh, University Chowk, SB Road and Law College Road to SNDT.
-  - **Green Line:** Alandi, Dhanori, Vishrantwadi, District Court, Rasta Peth, Camp and Kondhwa to Yewalewadi, with a branch to NIBM and Undri.
-  - **Blue Line:** Balewadi Phata down the western bypass to Chandani Chowk, Warje and Katraj, then east via Undri to Shewalewadi.
-  - **Red Line:** an underground inner ring, proposed instead of the HCMTR elevated road, swinging through Sahakarnagar, Padmavati and Upper Indiranagar (VIT).
-  - **Extensions:** Aqua to Lohegaon airport and to Hinjawadi via Pirangut, and Line 5 (brown) via Talawade.
+- **Being built or planned:** extensions to Nigdi, Katraj, Chandani Chowk and Wagholi, the approved Orange Line (Khadakwasla to Kharadi, with spurs to Warje, Loni Kalbhor and Saswad Road), and Line 5 (Nigdi to Chakan, DPR stage). About 170 km in all, including what runs today.
+- **Needed metro, dash-dot:** about 193 km more, grouped into whole lines:
+  - **Yellow Line:** Dehu Road, Ravet, then down the Aundh-Ravet BRTS road (Dange Chowk, Kalewadi Phata, Jagtap Dairy, Rakshak Chowk, Sangvi Phata) to Aundh, University Chowk, SB Road and Law College Road to SNDT.
+  - **Green Line:** Alandi down Alandi Road (Charholi Phata, Dighi, Kalas) to Vishrantwadi, then District Court, Rasta Peth, Camp and Kondhwa to Kondhwa Budruk, with a branch to NIBM and Undri.
+  - **Blue Line:** Balewadi Phata down the western bypass to Chandani Chowk, Warje, Manik Baug and Katraj, then east via Undri to Shewalewadi.
+  - **Red Line:** an underground inner ring, proposed instead of the HCMTR elevated road, swinging through Sahakarnagar, Bibwewadi and Upper Indiranagar (VIT).
+  - **Extensions:** Aqua to Lohegaon airport, carried on to Dhanori and Vishrantwadi, and to Hinjawadi via Pirangut, and Line 5 (brown) via Talawade.
 
-  Hollow lines are underground: about 59 km of the new metro, in the core.
+  Hollow lines are underground: about 62 km of the new metro, in the core.
 - **Regional rail (S-lines), like Germany's S-Bahn:** separate from the metro, for the airport and distant talukas. S1 Lonavala to Daund and S4 Daund to Baramati already run today, but infrequently; they need the approved third and fourth Pune to Lonavala tracks, suburban status and EMUs to Daund, and trains every 10 to 15 minutes. New: S2 rapid rail from Hadapsar to the Purandar IT park and airport, and S3 from Kasarwadi to Chakan and Rajgurunagar on the Railways' planned Pune to Ahilyanagar line.
 
-Altogether, roughly 360 km of metro plus about 200 km of existing suburban railway to upgrade and about 70 km of new regional rail.
+Altogether, roughly 360 km of metro plus about 200 km of existing suburban railway to upgrade and about 65 km of new regional rail.
 
 ## Cost
 
 ![What it would cost](pune-metro-cost.png)
 
-About Rs 89,000 crore to build everything still missing, or roughly Rs 6,000 crore a year over 15 years. Elevated metro at Rs 300 crore/km (Pune's approved lines), underground at Rs 540 crore/km (Swargate to Katraj), regional rapid rail at Rs 370 crore/km (Delhi to Meerut). Rough estimates in today's prices, before land and escalation.
+About Rs 91,000 crore to build everything still missing, or roughly Rs 6,100 crore a year over 15 years. Elevated metro at Rs 300 crore/km (Pune's approved lines), underground at Rs 540 crore/km (Swargate to Katraj), regional rapid rail at Rs 370 crore/km (Delhi to Meerut). Rough estimates in today's prices, before land and escalation.
 
 ## Walking coverage
 
@@ -32,9 +32,9 @@ Share of people within walking distance of a station (rough estimate, straight-l
 
 | Network | Within 500 m | Within 1 km |
 |---|---|---|
-| Today | ~8% | ~20% |
-| When planned lines open | ~20% | ~46% |
-| With all needed lines and S-lines | ~27% | ~63% |
+| Today | ~7% | ~19% |
+| When planned lines open | ~21% | ~51% |
+| With all needed lines and S-lines | ~26% | ~64% |
 
 Putting every home within 500 m of a station would take roughly 1,050 stations across PMC and PCMC, about seven times this map. Metro alone cannot do it: the dense core should get closely spaced underground stations, and the rest needs feeder buses and safe walking routes. The interactive map has a "Walking coverage" switch to shade these zones.
 
@@ -54,7 +54,7 @@ Tip: add `#poster` to the page address (for example `.../pune-metro-map/#poster`
 ## Notes and sources
 
 - Street map in the interactive version: © OpenStreetMap contributors.
-- Station positions are approximate and placed by hand. Rivers, hills and roads are a simplified sketch, not a survey.
+- Stations on running, under-construction and approved lines are placed from OpenStreetMap, and running lines follow the mapped track. Proposed and needed lines follow the main roads they would run along (OpenStreetMap road network); their stations are indicative.
 - Municipal limits and ward boundaries: [DataMeet Municipal Spatial Data](https://github.com/datameet/Municipal_Spatial_Data). PMC 2022 electoral wards (MIT licence, traced by SeerMaps Technologies, commissioned by Nikhil VJ) and PCMC electoral wards (CC BY-SA 2.5 India, DataMeet Pune chapter). Simplified for display.
 - Running, under construction and approved lines: Wikipedia, "Pune Metro" (last edited 15 December 2026).
 - Needed links come from public proposals and news reports, including the 2025 Comprehensive Mobility Plan for the Pune Metropolitan Region. None of them is approved. Their routes, the inner ring and the underground suggestions are indicative sketches.
