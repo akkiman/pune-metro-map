@@ -6,16 +6,23 @@ A map of the Pune Metro as it stands in December 2026, plus the corridors the ci
 
 - **Running today:** Purple, Aqua and Pink lines, about 56 km, meeting at District Court. Only the Purple Line goes underground (Shivaji Nagar to Swargate).
 - **Being built or planned:** extensions to Nigdi, Katraj, Chandani Chowk and Wagholi, the approved Orange Line (Khadakwasla to Kharadi, with spurs to Warje, Loni Kalbhor and Saswad Road), and Line 5 (Nigdi to Chakan, DPR stage). About 173 km in all, including what runs today.
-- **Needed, dash-dot:** about 215 km more, grouped into whole lines:
+- **Needed metro, dash-dot:** about 186 km more, grouped into whole lines:
   - **Yellow Line:** Dehu Road, Ravet, Aundh, University Chowk, SB Road and Law College Road to SNDT.
-  - **Green Line:** Alandi, Dhanori, Vishrantwadi, District Court, Camp and Kondhwa to Yewalewadi, with a branch to NIBM and Undri.
+  - **Green Line:** Alandi, Dhanori, Vishrantwadi, District Court, Rasta Peth, Camp and Kondhwa to Yewalewadi, with a branch to NIBM and Undri.
   - **Blue Line:** Balewadi Phata down the western bypass to Chandani Chowk, Warje and Katraj, then east via Undri to Shewalewadi.
-  - **Red Line:** an inner ring along the HCMTR.
-  - **Extensions:** Aqua to Lohegaon airport and to Hinjawadi via Pirangut, Orange to the Purandar IT park and airport, and Line 5 (brown) via Talawade.
+  - **Red Line:** an underground inner ring, proposed instead of the HCMTR elevated road, swinging through Sahakarnagar, Padmavati and Upper Indiranagar (VIT).
+  - **Extensions:** Aqua to Lohegaon airport and to Hinjawadi via Pirangut, and Line 5 (brown) via Talawade.
 
-  Hollow lines show sections suggested to run underground.
+  Hollow lines are underground: about 59 km of the new metro, in the core.
+- **Regional rail (S-lines), like Germany's S-Bahn:** frequent commuter trains on railway corridors for the airport and distant talukas, separate from the metro. S1 Lonavala to Daund through Pune Junction, S2 rapid rail to the Purandar IT park and airport, S3 Chakan and Rajgurunagar on the new Pune to Ahilyanagar line, S4 Daund to Baramati.
 
-Altogether, a network of roughly 390 km.
+Altogether, roughly 360 km of metro and about 290 km of regional S-lines, mostly on existing railway track.
+
+## Cost
+
+![What it would cost](pune-metro-cost.png)
+
+About Rs 89,000 crore to build everything still missing, or roughly Rs 6,000 crore a year over 15 years. Elevated metro at Rs 300 crore/km (Pune's approved lines), underground at Rs 540 crore/km (Swargate to Katraj), regional rapid rail at Rs 370 crore/km (Delhi to Meerut). Rough estimates in today's prices, before land and escalation.
 
 ## Walking coverage
 
@@ -27,13 +34,13 @@ Share of people within walking distance of a station (rough estimate, straight-l
 |---|---|---|
 | Today | ~8% | ~20% |
 | When planned lines open | ~20% | ~46% |
-| With all needed lines | ~24% | ~61% |
+| With all needed lines and S-lines | ~27% | ~63% |
 
 Putting every home within 500 m of a station would take roughly 1,050 stations across PMC and PCMC, about seven times this map. Metro alone cannot do it: the dense core should get closely spaced underground stations, and the rest needs feeder buses and safe walking routes. The interactive map has a "Walking coverage" switch to shade these zones.
 
 ## Underground in the core
 
-Proposed rule: every new line runs underground inside the old city (within about 4 km of District Court) and on narrow, dense roads. On this map that covers the Green Line from Sangamwadi through District Court, Rasta Peth and Camp to Lullanagar, the Yellow Line from Symbiosis to SNDT, the Red ring from Sahakarnagar through Padmavati and Upper Indiranagar (VIT) to Kondhwa, the core of the approved Orange Line from Dandekar Bridge to Race Course, and the last stretch of the airport branch: about 22 km, roughly Rs 5,000 crore more than building those stretches elevated.
+Proposed rule: every new line runs underground inside the old city (within about 4 km of District Court) and on narrow, dense roads. On this map that covers the Green Line from Sangamwadi through District Court, Rasta Peth and Camp to Lullanagar, the Yellow Line from Symbiosis to SNDT, the whole Red ring (instead of the HCMTR elevated road), the core of the approved Orange Line from Dandekar Bridge to Race Course, and the last stretch of the airport branch: about 64 km including the Orange core.
 
 ## Interactive version
 
