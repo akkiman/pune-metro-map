@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pune Metro network map</title>
+<meta name="claude:search" content="An interactive route map of the Pune Metro drawn over a simple map of Pune and Pimpri-Chinchwad, showing the Purple, Aqua and Pink lines plus the Orange Line and Line 5 corridors. Every station is labelled by name, an inner ring and suggested underground sections are marked, missing links such as an airport line and a line to the planned Purandar IT park are drawn in red, and underground track is drawn as a hollow line so tunnel sections stand apart from elevated viaduct. Viewers can pan, zoom, switch lines and status types on or off, search for a station and tap any station for its Marathi name, status, opening date and interchanges. Styled like a transit system map with coloured route lines on a pale city base.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--hill:light-dark(#e6e1d1,#1e242e);color-scheme:light dark;--bg:light-dark(#ffffff,#0f1218);--ink:light-dark(#14161c,#eceef3);--mute:light-dark(#5b6070,#9aa1b2);--land:light-dark(#f2f0ea,#181c25);--river:light-dark(#a9d3ec,#24506e);--road:light-dark(#ddd6c6,#2c3240);--area:light-dark(#9b9483,#5f6779);--line:light-dark(#e3e0d8,#2a2f3b);--card:light-dark(#ffffff,#1d222c);--accent:#e0397f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+button,input{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:28px 0 18px}
+h1{font-size:clamp(30px,5vw,48px);font-weight:800}
+.lede{color:var(--mute);margin:10px 0 0;max-width:68ch}
+.figs{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:20px}
+.figs b{display:block;font:800 clamp(24px,3.4vw,34px)/1 Archivo,sans-serif}
+.figs span{font-size:13px;color:var(--mute)}
+</style>
+<header class="wrap">
+<h1>Pune Metro: three lines running, a fourth corridor on the way</h1>
+<p class="lede">Purple, Aqua and Pink now carry passengers across 56.3 km, meeting at District Court. The extensions to Nigdi, Katraj, Chandani Chowk and Wagholi are under construction, and the Orange Line corridors have been approved. Red dash-dot lines mark the links still missing: the airport, the new Purandar IT park and airport, Kondhwa and Undri, Vishrantwadi and Alandi Road, Ravet and Dehu Road, Talawade and Chakan MIDC, a second way into Hinjawadi, and an inner ring so trips need not all change at District Court. Hollow lines are underground: built, or suggested where the city is old and crowded.</p>
+<div class="figs">
+<div><b>56.3 km</b><span>operational</span></div>
+<div><b>46</b><span>stations open</span></div>
+<div><b>~173 km</b><span>built, building or planned</span></div>
+<div><b>~212 km</b><span>more needed (in red)</span></div>
+<div><b>5 of 46</b><span>open stations underground</span></div>
+<div><b>6.71 crore</b><span>riders in 2025</span></div>
+</div>
+</header>
+
+<style>
+.mapband{background:var(--land);border-block:1px solid var(--line)}
+.mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0}
+@media(max-width:860px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+#mapbox{position:relative;height:min(78vh,760px);min-height:460px;touch-action:none;overflow:hidden;cursor:grab}
+#mapbox:active{cursor:grabbing}
+#map{width:100%;height:100%;display:block;user-select:none}
+.zoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:20px;font-weight:600;cursor:pointer}
+.zoom button:focus-visible,.side button:focus-visible,.side input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#info{position:absolute;left:12px;bottom:12px;max-width:min(340px,calc(100% - 24px));background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px #0002;display:none}
+#info h2{font-size:22px}
+#info .mr{color:var(--mute);margin:2px 0 8px}
+#info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:14px}
+#info dt{color:var(--mute)}#info dd{margin:0}
+#info .x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--mute)}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;color:#fff;font-size:12px;font-weight:600;margin:0 4px 4px 0}
+.side{background:var(--bg);border-left:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:16px;max-height:min(78vh,760px);min-height:460px;overflow:auto}
+@media(max-width:860px){.side{border-left:0;border-top:1px solid var(--line);max-height:none;min-height:0}}
+.side h2{font-size:15px;font-family:Inter,sans-serif;font-weight:600;margin-bottom:8px}
+.tog{display:flex;align-items:center;gap:10px;min-height:40px;cursor:pointer;font-size:15px}
+.tog input{width:20px;height:20px;accent-color:var(--ink)}
+.sw{width:28px;height:6px;border-radius:3px;flex:none}
+.key{display:grid;grid-template-columns:44px 1fr;gap:6px 10px;align-items:center;font-size:14px}
+#q{width:100%;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:16px}
+#res{list-style:none;margin:8px 0 0;padding:0}
+#res button{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;min-height:44px;cursor:pointer;display:flex;gap:10px;align-items:center}
+#res small{color:var(--mute);margin-left:auto;white-space:nowrap}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+</style>
+<section class="mapband">
+<div class="wrap mapgrid" style="padding:0">
+<div id="mapbox">
+<svg id="map" aria-label="Pune Metro route map"></svg>
+<div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">&minus;</button><button id="zf" aria-label="Show whole network" style="font-size:14px">Fit</button></div>
+<div id="info" role="dialog" aria-live="polite"></div>
+</div>
+<aside class="side">
+<div><h2>Lines</h2><div id="lt"></div></div>
+<div><h2>Status</h2><div id="stt"></div></div>
+<div><h2>How to read it</h2><div class="key" id="key"></div></div>
+<div><h2>Find a station</h2><input id="q" type="search" placeholder="e.g. Deccan, Hinjawadi" autocomplete="off"><ul id="res"></ul></div>
+</aside>
+</div>
+</section>
+
+<style>
+.notes{padding:22px 16px 40px;color:var(--mute);font-size:14px}
+.notes p{margin:0 0 8px;max-width:90ch}
+</style>
+<footer class="wrap notes">
+<p>Line, station, status and date data come from the Wikipedia "Pune Metro" article you shared (last edited 15 December 2026). I placed the stations and the base map (rivers, bypass, area names) by hand, so positions are approximate and not to survey accuracy.</p>
+<p>Underground or elevated: only the Purple Line goes underground. It ramps down after Range Hills and stays in tunnel through Shivaji Nagar, District Court, Kasba Peth, Mahatma Phule Mandai and Swargate, and the Katraj extension (Market Yard to Katraj) is underground too. At District Court the Purple platforms are underground, while the Aqua and Pink platforms are elevated. Every other station on every line is elevated.</p>
+<p>Needed links are drawn from public proposals and news reports, not approved plans, and their routes are indicative sketches. Sources: <a href="https://www.freepressjournal.in/pune/pune-airport-to-get-direct-metro-link-from-kalyani-nagar-proposal-moves-ahead">airport link from Kalyani Nagar</a>, <a href="https://www.thebridgechronicle.com/pune/pune-regional-rapid-train-purandar-airport-dive-ghat-twin-tunnels-dpr-agn97">Hadapsar to Purandar regional rapid train study</a>, <a href="https://www.thebridgechronicle.com/news/maharashtra/pune-maharashtra-govt-purandar-it-park-plan-hinjawadi-companies-agn97">Purandar IT park land</a>, <a href="https://www.punekarnews.in/pune-chandani-chowk-hinjewadi-metro-corridor-dpr-to-be-prepared-murlidhar-mohol-directs-officials/">Chandani Chowk to Hinjewadi DPR</a>, <a href="https://www.punenow.com/?p=43529">Katraj to Hinjewadi suggestion</a>, <a href="https://www.freepressjournal.in/pune/kondhwayewalewadi-may-get-20km-elevated-metro-extension-by-2030-31-surveys-underway">Kondhwa to Yewalewadi corridor</a>, <a href="https://punemetrorail.org/download/Draft%20Conprehensive%20Mobility%20Plan%20(CMP)%20of%20Pune%20Metropolitan%20Region.pdf">Comprehensive Mobility Plan (Alandi, Wakad to Shewalewadi)</a>, <a href="https://www.thebridgechronicle.com/pune/pune-pimpri-chinchwad-metro-phase-2-dpr-12937-crore-34-stations-45-3-km-agn97">Line 5 revised DPR and ring idea</a>, <a href="https://www.thebridgechronicle.com/news/pune-30-year-transport-plan-unveiled-10-new-metro-corridors-6000-new-buses-proposed">University Chowk to Dehu Road</a>, <a href="https://www.freepressjournal.in/pune/pune-multiple-metro-expansion-proposals-planned-as-maha-metro-prepares-for-new-routes">Vishrantwadi and Alandi Road demand</a>.</p>
+<p>Underground suggestions for the needed links (District Court to Camp, District Court to Sangamwadi, and the last stretch into the airport) are my own reading of where the streets are too narrow or crowded for a viaduct, or where airport height limits apply. The inner ring is a rough sketch through the areas the HCMTR ring road serves. Totals: about 173 km built, being built or planned (including the 56 km running), plus about 212 km more needed, for roughly 385 km in all; lengths of sketched routes are estimates.</p>
+<p>The Pink Line runs through four unfinished stations (Baner Gaon, Baner Pashan Link Road, Bhosale Nagar RBI, Shivaji Nagar), and Purple runs through Range Hills, without stopping. The article gives two different dates for the Katraj extension (2028 in the network table, February 2029 in the text) and two lengths for Line 5 (41 km and 45.29 km).</p>
+</footer>
+
+<script>
+{
+const C={P:'#7b2d8e',A:'#0a9fbd',K:'#e0397f',O:'#ee7d1f',F:'#5d6b82',N:'#c0392b'};
+const ST={open:'Operational',fill:'Under construction (trains pass through)',uc:'Under construction',ap:'Approved',dpr:'DPR submitted',need:'Needed: proposed or under study'};
+const RANK={open:0,fill:0,uc:1,ap:2,dpr:3,need:4};
+const GRP={open:'open',fill:'uc',uc:'uc',ap:'plan',dpr:'plan',need:'need'};
+// [English, Marathi, lat, lon, status, date, connections]
+const L=[
+{id:'P',g:'P',name:'Purple Line (Line 1)',c:C.P,s:[
+['Bhakti Shakti','भक्ती शक्ती',18.6597,73.7666,'uc','Expected 2027','Rainbow BRTS, Line 5'],
+['Nigdi','निगडी',18.6535,73.7730,'uc','Expected 2027','Rainbow BRTS'],
+['Akurdi','आकुर्डी',18.6470,73.7800,'uc','Expected 2027','Akurdi railway station, Rainbow BRTS'],
+['Chinchwad','चिंचवड',18.6395,73.7895,'uc','Expected 2027','Chinchwad railway station, Rainbow BRTS'],
+['PCMC','पिंपरी-चिंचवड महानगरपालिका',18.6290,73.8000,'open','6 March 2022','Rainbow BRTS'],
+['Sant Tukaram Nagar','संत तुकाराम नगर',18.6185,73.8085,'open','6 March 2022','Rainbow BRTS, Vallabhnagar MSRTC bus station, Line 5 (planned)'],
+['Nashik Phata','नाशिक फाटा',18.6060,73.8200,'open','6 March 2022','Rainbow BRTS, Line 5 (planned)'],
+['Kasarwadi','कासारवाडी',18.5985,73.8235,'open','6 March 2022','Kasarwadi railway station, Rainbow BRTS'],
+['Phugewadi','फुगेवाडी',18.5905,73.8295,'open','6 March 2022','Rainbow BRTS'],
+['Dapodi','दापोडी',18.5815,73.8360,'open','1 August 2023','Dapodi railway station, Rainbow BRTS'],
+['Bopodi','बोपोडी',18.5710,73.8385,'open','1 August 2023',''],
+['Khadki','खडकी',18.5620,73.8410,'open','21 June 2025','Khadki railway station'],
+['Range Hills','रेंज हिल्स',18.5480,73.8420,'fill','Expected 2027',''],
+['Shivaji Nagar','शिवाजी नगर',18.5310,73.8505,'open','1 August 2023','Shivaji Nagar railway station, Shivaji Nagar MSRTC bus station, Pink Line (under construction)'],
+['District Court','जिल्हा न्यायालय',18.5272,73.8557,'open','1 August 2023','Aqua Line, Pink Line'],
+['Kasba Peth','कसबा पेठ',18.5195,73.8590,'open','29 September 2024',''],
+['Mahatma Phule Mandai','महात्मा फुले मंडई',18.5120,73.8565,'open','29 September 2024',''],
+['Swargate','स्वारगेट',18.5010,73.8630,'open','29 September 2024','Rainbow BRTS, Swargate bus station, Orange Line (approved)'],
+['Market Yard','मार्केट यार्ड',18.4880,73.8650,'uc','Expected 2028 to 2029',''],
+['Bibwewadi','बिबवेवाडी',18.4775,73.8655,'uc','Expected 2028 to 2029',''],
+['Padmavati','पद्मावती',18.4685,73.8615,'uc','Expected 2028 to 2029',''],
+['Balaji Nagar','बालाजी नगर',18.4600,73.8590,'uc','Expected 2028 to 2029',''],
+['Katraj','कात्रज',18.4510,73.8575,'uc','Expected 2028 to 2029','']]},
+{id:'A',g:'A',name:'Aqua Line (Line 2)',c:C.A,s:[
+['Chandni Chowk','चांदणी चौक',18.5090,73.7830,'uc','Expected 2029',''],
+['Kothrud Bus Depot','कोथरूड बस डेपो',18.5050,73.7985,'uc','Expected 2029','PMPML'],
+['Vanaz','वनाझ',18.5072,73.8055,'open','6 March 2022',''],
+['Anand Nagar','आनंद नगर',18.5080,73.8130,'open','6 March 2022',''],
+['Paud Phata','पौड फाटा',18.5085,73.8225,'open','6 March 2022',''],
+['SNDT College','एसएनडीटी कॉलेज',18.5090,73.8320,'open','6 March 2022','Orange Line 4A (approved)'],
+['Garware College','गरवारे महाविद्यालय',18.5130,73.8385,'open','6 March 2022',''],
+['Deccan Gymkhana','डेक्कन जिमखाना',18.5175,73.8445,'open','1 August 2023','Deccan Gymkhana PMPML bus station'],
+['Chhatrapati Sambhaji Udyan','छत्रपती संभाजी उद्यान',18.5215,73.8490,'open','1 August 2023',''],
+['PMC','पुणे महानगरपालिका',18.5245,73.8530,'open','1 August 2023',''],
+['District Court','जिल्हा न्यायालय',18.5272,73.8557,'open','1 August 2023','Purple Line, Pink Line'],
+['RTO Pune','आर.टी.ओ. पुणे',18.5290,73.8640,'open','1 August 2023',''],
+['Pune Railway Station','पुणे रेल्वे स्थानक',18.5290,73.8730,'open','1 August 2023','Pune Junction'],
+['Ruby Hall Clinic','रुबी हॉल क्लिनिक',18.5330,73.8775,'open','1 August 2023','Ruby Hall Clinic PMPML bus station'],
+['Bund Garden','बंड गार्डन',18.5385,73.8845,'open','6 March 2024',''],
+['Yerwada','येरवडा',18.5445,73.8915,'open','21 August 2024','Rainbow BRTS'],
+['Kalyani Nagar','कल्याणी नगर',18.5475,73.9010,'open','6 March 2024',''],
+['Ramwadi','रामवाडी',18.5530,73.9110,'open','6 March 2024','Rainbow BRTS'],
+['Viman Nagar','विमान नगर',18.5580,73.9185,'uc','Expected 2029',''],
+['Somnath Nagar','सोमनाथ नगर',18.5600,73.9255,'uc','Expected 2029',''],
+['Kharadi Bypass','खराडी बायपास',18.5620,73.9325,'uc','Expected 2029','Orange Line (approved)'],
+['Tulaja Bhavani Nagar','तुळजा भवानी नगर',18.5650,73.9400,'uc','Expected 2029',''],
+['Ubale Nagar','उबाळे नगर',18.5695,73.9480,'uc','Expected 2029',''],
+['Upper Kharadi Road','अप्पर खराडी रस्ता',18.5740,73.9565,'uc','Expected 2029',''],
+['Wagheshwar Temple','वाघेश्वर मंदिर',18.5775,73.9670,'uc','Expected 2029',''],
+['Wagholi','वाघोली',18.5800,73.9785,'uc','Expected 2029',''],
+['Siddharth Nagar','सिद्धार्थ नगर',18.5845,73.9895,'uc','Expected 2029',''],
+['Bakori Phata','बकोरी फाटा',18.5890,74.0000,'uc','Expected 2029',''],
+['Vithalwadi','विठ्ठलवाडी',18.5930,74.0105,'uc','Expected 2029','']]},
+{id:'K',g:'K',name:'Pink Line (Line 3)',c:C.K,s:[
+['Maan','माण',18.5780,73.6805,'open','3 November 2026',''],
+['Maan - MIDC Circle Phase-II','माण - एमआयडीसी सर्कल, फेज २',18.5805,73.6880,'open','3 November 2026',''],
+['Maan Bus Depot','माण बस डेपो',18.5830,73.6955,'open','3 November 2026',''],
+['Hinjawadi Phase-II Circle-II','हिंजवडी फेज २ सर्कल २',18.5850,73.7040,'open','3 November 2026',''],
+['Hinjawadi Phase-II Circle-I','हिंजवडी फेज २ सर्कल १',18.5875,73.7130,'open','3 November 2026',''],
+['Padmabhushan Chowk','पद्मभूषण चौक',18.5905,73.7225,'open','3 November 2026',''],
+['Hinjawadi Phase-I','हिंजवडी फेज १',18.5920,73.7310,'open','3 November 2026',''],
+['Shree Shivchhatrapati Shivaji Maharaj Chowk Hinjawadi','श्री शिवछत्रपती शिवाजी महाराज चौक हिंजवडी',18.5915,73.7385,'open','3 November 2026',''],
+['Wakad Chowk','वाकड चौक',18.5860,73.7460,'open','3 November 2026','Line 5 (planned)'],
+['Shree Shiv Chhatrapati Sports Complex Mahalunge','श्री शिवछत्रपती क्रीडा संकुल महाळुंगे',18.5785,73.7530,'open','3 November 2026',''],
+['Mitcon Balewadi','मिटकॉन बालेवाडी',18.5755,73.7590,'open','3 November 2026',''],
+['R K Laxman Museum Balewadi','आर.के. लक्ष्मण संग्रहालय बालेवाडी',18.5725,73.7650,'open','3 November 2026',''],
+['Balewadi High Street','बालेवाडी हायस्ट्रीट',18.5690,73.7710,'open','25 November 2026',''],
+['Balewadi Phata','बालेवाडी फाटा',18.5655,73.7770,'open','25 November 2026',''],
+['Baner Gaon','बाणेर गाव',18.5625,73.7860,'fill','Expected January 2027',''],
+['Baner Pashan Link Road','बाणेर पाषाण जोडरस्ता',18.5605,73.7970,'fill','Expected January 2027',''],
+['Aundh','औंध',18.5585,73.8080,'open','3 November 2026',''],
+['Sakal Nagar','सकाळ नगर',18.5530,73.8200,'open','3 November 2026',''],
+['Savitribai Phule Pune University','सावित्रीबाई फुले पुणे विद्यापीठ',18.5470,73.8285,'open','3 November 2026',''],
+['Bhosale Nagar - RBI','भोसले नगर - आरबीआय',18.5395,73.8370,'fill','Expected January 2027',''],
+['Agriculture College','कृषी महाविद्यालय',18.5350,73.8440,'open','3 November 2026',''],
+['Shivaji Nagar','शिवाजी नगर',18.5318,73.8485,'fill','Expected January 2027','Purple Line'],
+['District Court','जिल्हा न्यायालय',18.5272,73.8557,'open','3 November 2026','Purple Line, Aqua Line']]},
+{id:'O',g:'O',name:'Orange Line (Line 4)',c:C.O,s:[
+['Khadakwasla','खडकवासला',18.4400,73.7700,'ap','Not yet scheduled',''],
+['Dalvewadi','डालवेवाडी',18.4470,73.7800,'ap','',''],
+['Nanded City','नांदेड सिटी',18.4560,73.7930,'ap','',''],
+['Dhayari Phata','धायरी फाटा',18.4620,73.8065,'ap','',''],
+['Manik Baug','माणिक बाग',18.4690,73.8150,'ap','','Orange Line 4A'],
+['Hingne Chowk','हिंगणे चौक',18.4790,73.8255,'ap','',''],
+['Rajaram Bridge','राजाराम पुल',18.4880,73.8320,'ap','',''],
+['P L Deshpande Udyan','पु.ल. देशपांडे उद्यान',18.4930,73.8410,'ap','',''],
+['Dandekar Bridge','दांडेकर पुल',18.4980,73.8500,'ap','',''],
+['Swargate North','स्वारगेट उत्तर',18.5035,73.8610,'ap','','Purple Line at Swargate, Swargate MSRTC stand, Swargate PMPML depot'],
+['7 Loves Chowk','7 लवज चौक',18.5050,73.8710,'ap','',''],
+['Pune Cantonment Board (PCB)','पुणे छावणी मंडळ',18.5060,73.8800,'ap','',''],
+['Race Course','रेस कोर्स',18.5030,73.8900,'ap','',''],
+['Fatimanagar','फातिमानगर',18.5010,73.9010,'ap','',''],
+['Ramtekdi','रामटेकडी',18.5000,73.9140,'ap','',''],
+['Hadapsar / Hadapsar Chowk','हडपसर/हडपसर चौक',18.5005,73.9260,'ap','','Orange Line 4B'],
+['Magarpatta South','मगरपट्टा दक्षिण',18.5080,73.9285,'ap','','Magarpatta cyber city'],
+['Magarpatta Main','मगरपट्टा मुख्य',18.5145,73.9290,'ap','','Magarpatta cyber city'],
+['Magarpatta North','मगरपट्टा उत्तर',18.5205,73.9305,'ap','','Magarpatta cyber city'],
+['Hadapsar Railway Station','हडपसर रेल्वे स्थानक',18.5285,73.9355,'ap','','Hadapsar Terminal'],
+['Sant Nagar Chowk','संत नगर चौक',18.5400,73.9385,'ap','',''],
+['Kharadi Chowk','खराडी चौक',18.5510,73.9395,'ap','','Aqua Line at Kharadi Bypass']]},
+{id:'O4A',g:'O',name:'Orange Line 4A (Manik Baug to SNDT)',c:C.O,s:[
+['Manik Baug','माणिक बाग',18.4690,73.8150,'ap','','Orange Line 4'],
+['Daulat Nagar','दौलत नगर',18.4760,73.8085,'ap','',''],
+['Warje','वारजे',18.4830,73.8030,'ap','',''],
+['Karve Nagar','कर्वे नगर',18.4900,73.8165,'ap','',''],
+['Dahanukar Colony','डहाणूकर काॅलनी',18.4960,73.8205,'ap','',''],
+['Karve Putala','कर्वे पुतळा',18.5020,73.8255,'ap','',''],
+['SNDT College','एसएनडीटी कॉलेज',18.5090,73.8320,'ap','','Aqua Line at SNDT / Nal Stop']]},
+{id:'O4B',g:'O',name:'Orange Line 4B (Hadapsar to Loni Kalbhor)',c:C.O,s:[
+['Hadapsar / Hadapsar Chowk','हडपसर फाटा',18.5005,73.9260,'ap','','Orange Line 4'],
+['Hadapsar Bus Depot (Gadital)','हडपसर बस डेपो (गाडीतळ)',18.4985,73.9400,'ap','','Orange Line 4C'],
+['Akashwani Hadapsar','आकाशवाणी-हडपसर',18.4960,73.9490,'ap','',''],
+['Laxmi Colony','लक्ष्मी कॉलनी',18.4935,73.9590,'ap','',''],
+['Stud Farm','स्टड फार्म',18.4915,73.9690,'ap','',''],
+['Manjari Phata','मांजरी फाटा',18.4895,73.9790,'ap','',''],
+['Draksha Baug','द्राक्ष बाग',18.4870,73.9930,'ap','',''],
+['Toll Naka','टोल नाका',18.4850,74.0080,'ap','',''],
+['Wak Vasti','वाक वस्ती',18.4830,74.0220,'ap','',''],
+['Loni Kalbhor','लोणी काळभोर',18.4815,74.0340,'ap','','']]},
+{id:'O4C',g:'O',name:'Orange Line 4C (Hadapsar to Saswad Road)',c:C.O,s:[
+['Hadapsar Bus Depot (Gadital)','हडपसर बस डेपो (गाडीतळ)',18.4985,73.9400,'ap','','Orange Line 4B'],
+['Hadapsar Gliding Club','हडपसर ग्लायडिंग क्लब',18.4900,73.9360,'ap','',''],
+['Phursungi IT Park','फुरसुंगी आयटी पार्क',18.4760,73.9410,'ap','',''],
+['Sulabh Garden','सुलभ गार्डन',18.4660,73.9450,'ap','',''],
+['Sasvad Road Railway Station','सासवड रोड रेल्वे स्थानक',18.4570,73.9490,'ap','','Sasvad Road railway station']]},
+{id:'F',g:'F',name:'Line 5 (Bhakti Shakti to Chakan)',c:C.F,note:'Planned by Maha Metro. The revised DPR (July 2026) runs 45.3 km with 34 stations, at about Rs 12,937 crore, with six-coach trains. It still needs PCMC, PMRDA, state and Centre approval. The stations shown are the 31 from the earlier plan.',s:[
+['Bhakti Shakti','भक्ती शक्ती',18.6597,73.7666,'dpr','','Purple Line, Rainbow BRTS'],
+['Transport Nagar','ट्रान्सपोर्ट नगर',18.6640,73.7560,'dpr','',''],
+['Ganesh Nagar','गणेश नगर',18.6600,73.7470,'dpr','',''],
+['Mukai Chowk','मुकाई चौक',18.6530,73.7430,'dpr','',''],
+['Ravet','रावेत',18.6460,73.7440,'dpr','',''],
+['Punawale Gaon','पुनावळे गाव',18.6340,73.7420,'dpr','',''],
+['Punawale','पुनावळे',18.6260,73.7400,'dpr','',''],
+['Tathawade Gaon','ताथवडे गाव',18.6190,73.7420,'dpr','',''],
+['Tathawade','ताथवडे',18.6120,73.7445,'dpr','',''],
+['Bhumkar Chowk','भुमकर चौक',18.6050,73.7450,'dpr','',''],
+['Bhujbal Chowk','भुजबळ चौक',18.5970,73.7460,'dpr','',''],
+['Wakad','वाकड',18.5860,73.7460,'dpr','','Pink Line at Wakad Chowk'],
+['Kokane Chowk','कोकणे चौक',18.5950,73.7780,'dpr','',''],
+['Vishal Nagar Corner','विशाल नगर कॉर्नर',18.5930,73.7900,'dpr','',''],
+['Pimple Saudagar','पिंपळे सौदागर',18.5950,73.8000,'dpr','',''],
+['Pimple Gurav','पिंपळे गुरव',18.5990,73.8110,'dpr','',''],
+['Nashik Phata','नाशिक फाटा',18.6060,73.8200,'dpr','','Purple Line, Rainbow BRTS'],
+['Sant Tukaram Nagar','संत तुकाराम नगर',18.6185,73.8085,'dpr','','Purple Line'],
+['Vallabh Nagar','वल्लभ नगर',18.6235,73.8150,'dpr','',''],
+['Gavli Matha Chowk','गवळी माथा चौक',18.6300,73.8240,'dpr','',''],
+['Bhosari MIDC','भोसरी एमआयडीसी',18.6330,73.8340,'dpr','',''],
+['Bhosari District Centre','भोसरी जिल्हा केंद्र',18.6390,73.8430,'dpr','',''],
+['Godown Chowk','गोडाऊन चौक',18.6470,73.8480,'dpr','',''],
+['PIEC','पीआयईसी',18.6560,73.8510,'dpr','',''],
+['Bharatmata Chowk (Moshi)','भारतमाता चौक (मोशी)',18.6700,73.8500,'dpr','',''],
+['Chimbali Phata','चिंबळी फाटा',18.6850,73.8490,'dpr','',''],
+['Bargevasti','बर्गेवस्ती',18.7000,73.8480,'dpr','',''],
+['Kuruli','कुरुळी',18.7150,73.8470,'dpr','',''],
+['Alandi Phata','आळंदी फाटा',18.7300,73.8480,'dpr','',''],
+['Nanekarwadi','नानेकरवाडी',18.7450,73.8500,'dpr','',''],
+['Chakan','चाकण',18.7580,73.8560,'dpr','','']]},
+// Needed links: corridors the network is missing. Proposed or under study, not approved. Alignments are indicative.
+{id:'N1',g:'N',name:'Needed: airport link (Kalyani Nagar to Lohegaon)',c:C.N,note:'Pune airport has no metro: the Aqua Line stops at Ramwadi, about 2.5 km short. An alignment from Kalyani Nagar was reported finalised in March 2026 and now needs PMC, state and Centre approval.',s:[
+['Kalyani Nagar','कल्याणी नगर',18.5475,73.9010,'need','','Aqua Line'],
+['Airport Road','विमानतळ रस्ता',18.5640,73.9090,'need','',''],
+['Pune Airport (Lohegaon)','पुणे विमानतळ (लोहगाव)',18.5800,73.9200,'need','','Pune International Airport']]},
+{id:'N2',g:'N',name:'Needed: Hadapsar to Purandar IT park and airport',c:C.N,note:'The state has cleared a 309-hectare IT park in Purandar (earlier reports put the land at about 572 ha, in Dive, Kodit and Chambli), near the planned Chhatrapati Sambhajiraje International Airport. It is meant to take pressure off Hinjawadi and Kharadi, but nothing on rails reaches it yet. In July 2026 Maha Metro was studying a regional rapid train from Hadapsar to the airport with twin tunnels through Dive Ghat. Drawn here as a continuation of Orange 4C.',s:[
+['Sasvad Road Railway Station','सासवड रोड रेल्वे स्थानक',18.4570,73.9490,'need','','Orange Line 4C (approved)'],
+['Dive Ghat','दिवे घाट',18.4250,73.9750,'need','',''],
+['Purandar IT Park (Dive)','पुरंदर आयटी पार्क (दिवे)',18.3900,74.0000,'need','','Planned IT park'],
+['Saswad','सासवड',18.3450,74.0320,'need','',''],
+['Purandar Airport','पुरंदर विमानतळ',18.3220,74.0950,'need','','Planned international airport']]},
+{id:'N3',g:'N',name:'Needed: Chandani Chowk to Hinjawadi via Pirangut',c:C.N,note:'Hinjawadi is reachable by metro only along the Pink Line. A Chandani Chowk to Ghotawade Phata to Pirangut to Hinjewadi corridor would give it a second way in from the south-west. Its DPR was ordered in September 2026.',s:[
+['Chandni Chowk','चांदणी चौक',18.5090,73.7830,'need','','Aqua Line (under construction)'],
+['Bhugaon','भुगाव',18.5060,73.7450,'need','',''],
+['Pirangut','पिरंगुट',18.5130,73.6990,'need','',''],
+['Ghotawade Phata','घोटावडे फाटा',18.5440,73.6900,'need','',''],
+['Maan','माण',18.5780,73.6805,'need','','Pink Line']]},
+{id:'N4',g:'N',name:'Needed: Wakad Chowk to Shewalewadi via Katraj',c:C.N,note:'A 42.4 km corridor in the Comprehensive Mobility Plan, also proposed by PMC. Union MoS Murlidhar Mohol has backed a Katraj to Hinjewadi line. Running along the western bypass and then east through Undri, it would tie Hinjawadi, Warje, Katraj, Undri and Hadapsar together without changing at District Court.',s:[
+['Wakad Chowk','वाकड चौक',18.5860,73.7460,'need','','Pink Line, Line 5'],
+['Balewadi Phata','बालेवाडी फाटा',18.5655,73.7770,'need','','Pink Line'],
+['Bavdhan Pashan Bypass','बावधन पाषाण बायपास',18.5400,73.7790,'need','',''],
+['Chandni Chowk','चांदणी चौक',18.5090,73.7830,'need','','Aqua Line (under construction)'],
+['Warje','वारजे',18.4830,73.8030,'need','','Orange Line 4A (approved)'],
+['Narhe','नऱ्हे',18.4570,73.8270,'need','',''],
+['Katraj','कात्रज',18.4510,73.8575,'need','','Purple Line (under construction)'],
+['Yewalewadi','येवलेवाडी',18.4480,73.8860,'need','',''],
+['Undri','उंड्री',18.4580,73.9180,'need','',''],
+['Mohammadwadi','महंमदवाडी',18.4780,73.9330,'need','',''],
+['Shewalewadi','शेवाळेवाडी',18.4930,73.9720,'need','','']]},
+{id:'N5',g:'N',name:'Needed: District Court to Yewalewadi via Camp and Kondhwa',c:C.N,note:'Kondhwa, NIBM, Undri and Yewalewadi have grown fast with no metro. Maha Metro has proposed a 20 km corridor from Civil Court with a spur to NIBM. Surveys were reported underway, with a 2030-31 target.',s:[
+['District Court','जिल्हा न्यायालय',18.5272,73.8557,'need','','Purple, Aqua and Pink Lines'],
+['Camp (MG Road)','कॅम्प (एमजी रोड)',18.5155,73.8770,'need','',''],
+['Lullanagar','लुल्लानगर',18.4890,73.8870,'need','',''],
+['Kondhwa','कोंढवा',18.4690,73.8900,'need','',''],
+['Yewalewadi','येवलेवाडी',18.4480,73.8860,'need','','']]},
+{id:'N5b',g:'N',name:'Needed: NIBM and Undri spur',c:C.N,note:'The NIBM spur of the proposed Kondhwa corridor, carried on to Undri.',s:[
+['Lullanagar','लुल्लानगर',18.4890,73.8870,'need','',''],
+['NIBM','एनआयबीएम',18.4760,73.9060,'need','',''],
+['Undri','उंड्री',18.4580,73.9180,'need','','']]},
+{id:'N6',g:'N',name:'Needed: District Court to Alandi via Vishrantwadi',c:C.N,note:'Vishrantwadi, Dhanori, Dighi and Alandi Road have no metro. A 20.4 km District Court to Alandi corridor is in the Comprehensive Mobility Plan, and corporators from Yerwada and Vishrantwadi have asked for a line along Alandi Road.',s:[
+['District Court','जिल्हा न्यायालय',18.5272,73.8557,'need','','Purple, Aqua and Pink Lines'],
+['Sangamwadi','संगमवाडी',18.5370,73.8670,'need','',''],
+['Deccan College','डेक्कन कॉलेज',18.5520,73.8730,'need','',''],
+['Vishrantwadi','विश्रांतवाडी',18.5730,73.8780,'need','',''],
+['Dhanori','धानोरी',18.5910,73.8880,'need','',''],
+['Dighi','दिघी',18.6110,73.8790,'need','',''],
+['Charholi','चऱ्होली',18.6420,73.8900,'need','',''],
+['Alandi','आळंदी',18.6770,73.8980,'need','','']]},
+{id:'N7',g:'N',name:'Needed: University Chowk to Dehu Road',c:C.N,note:'A corridor in the Comprehensive Mobility Plan. It would serve Aundh, Sangvi, Pimple Gurav, Kalewadi and Ravet, linking the Pink Line at the university with Line 5 and Dehu Road.',s:[
+['Savitribai Phule Pune University','सावित्रीबाई फुले पुणे विद्यापीठ',18.5470,73.8285,'need','','Pink Line'],
+['Aundh ITI Road','औंध आयटीआय रस्ता',18.5640,73.8170,'need','',''],
+['Sangvi','सांगवी',18.5800,73.8190,'need','',''],
+['Pimple Gurav','पिंपळे गुरव',18.5990,73.8110,'need','','Line 5 (planned)'],
+['Kalewadi Phata','काळेवाडी फाटा',18.6150,73.7860,'need','',''],
+['Thergaon','थेरगाव',18.6230,73.7650,'need','',''],
+['Ravet','रावेत',18.6460,73.7440,'need','','Line 5 (planned)'],
+['Dehu Road','देहू रोड',18.6720,73.7330,'need','','']]},
+{id:'N8',g:'N',name:'Needed: Nigdi to Chakan via Talawade (ring idea)',c:C.N,note:'Maha Metro floated a future ring metro in July 2026, running from Nigdi to Chakan via Talawade, home of the Talawade IT park. With Line 5 it would close a loop around Pimpri-Chinchwad and reach the Chakan MIDC belt from both sides.',s:[
+['Bhakti Shakti','भक्ती शक्ती',18.6597,73.7666,'need','','Purple Line, Line 5'],
+['Talawade Chowk','तळवडे चौक',18.6770,73.7790,'need','',''],
+['Talawade IT Park','तळवडे आयटी पार्क',18.6930,73.7930,'need','',''],
+['Mahalunge Ingale','महाळुंगे इंगळे',18.7280,73.8150,'need','',''],
+['Chakan MIDC','चाकण एमआयडीसी',18.7520,73.8300,'need','',''],
+['Chakan','चाकण',18.7580,73.8560,'need','','Line 5 (planned)']]},
+{id:'N9',g:'N',name:'Needed: inner ring (HCMTR) metro',c:C.N,note:'The Comprehensive Mobility Plan has metro along the inner ring road (HCMTR), 44.3 km on the PMC side. A ring lets cross-city trips skip District Court, which will otherwise get badly overloaded. The route drawn is a rough sketch through the areas the ring road serves, meeting almost every radial line.',s:[
+['Khadki','खडकी',18.5620,73.8410,'need','','Purple Line'],
+['Aundh ITI Road','औंध आयटीआय रस्ता',18.5640,73.8170,'need','',''],
+['Pashan','पाषाण',18.5380,73.8000,'need','',''],
+['Kothrud Bus Depot','कोथरूड बस डेपो',18.5050,73.7985,'need','','Aqua Line (under construction)'],
+['Karve Nagar','कर्वे नगर',18.4900,73.8165,'need','','Orange Line 4A (approved)'],
+['Hingne Chowk','हिंगणे चौक',18.4790,73.8255,'need','','Orange Line (approved)'],
+['Dhankawadi','धनकवडी',18.4640,73.8500,'need','',''],
+['Bibwewadi','बिबवेवाडी',18.4775,73.8655,'need','','Purple Line (under construction)'],
+['Kondhwa','कोंढवा',18.4690,73.8900,'need','',''],
+['Wanowrie','वानवडी',18.4880,73.9000,'need','',''],
+['Fatimanagar','फातिमानगर',18.5010,73.9010,'need','','Orange Line (approved)'],
+['Mundhwa','मुंढवा',18.5250,73.9200,'need','',''],
+['Kalyani Nagar','कल्याणी नगर',18.5475,73.9010,'need','','Aqua Line'],
+['Vishrantwadi','विश्रांतवाडी',18.5730,73.8780,'need','',''],
+['Khadki','खडकी',18.5620,73.8410,'need','','Purple Line']]}];
+
+const GROUPS=[['P','Purple Line',C.P],['A','Aqua Line',C.A],['K','Pink Line',C.K],['O','Orange Line (4, 4A, 4B, 4C)',C.O],['F','Line 5 (DPR stage)',C.F],['N','Needed links (proposed or under study)',C.N]];
+const STATS=[['open','Operational'],['uc','Under construction'],['plan','Approved or proposed'],['need','Needed links']];
+
+// base map features [lat,lon]
+const RIV=[
+[[18.437,73.765],[18.452,73.785],[18.468,73.800],[18.480,73.812],[18.492,73.826],[18.503,73.836],[18.512,73.842],[18.519,73.847],[18.524,73.852],[18.528,73.858],[18.532,73.863]],
+[[18.590,73.740],[18.590,73.760],[18.582,73.780],[18.572,73.795],[18.566,73.808],[18.570,73.820],[18.580,73.830],[18.578,73.838],[18.566,73.846],[18.552,73.853],[18.540,73.858],[18.532,73.863]],
+[[18.660,73.720],[18.648,73.745],[18.640,73.770],[18.630,73.786],[18.622,73.800],[18.610,73.812],[18.600,73.822],[18.590,73.830],[18.580,73.833]],
+[[18.532,73.863],[18.537,73.875],[18.541,73.884],[18.546,73.893],[18.546,73.903],[18.540,73.915],[18.536,73.926],[18.543,73.938],[18.553,73.950],[18.560,73.970],[18.565,73.995],[18.570,74.020]]];
+const HILLS=[[18.527,73.818,.009,.016,'Vetal Tekdi'],[18.480,73.846,.011,.012,'Taljai'],[18.497,73.845,.003,.004,'Parvati'],[18.428,73.862,.012,.035,'Katraj hills'],[18.420,73.985,.014,.035,'Dive Ghat'],[18.452,73.755,.016,.03,'NDA hills'],[18.565,73.795,.005,.008,''],[18.533,73.775,.006,.009,'']];
+const RUNWAY=[[18.5745,73.9040],[18.5875,73.9320]];
+const ROAD=[[18.440,73.858],[18.452,73.857],[18.462,73.838],[18.475,73.812],[18.490,73.800],[18.506,73.785],[18.525,73.781],[18.545,73.778],[18.565,73.772],[18.585,73.752],[18.605,73.746],[18.625,73.742],[18.650,73.740],[18.675,73.732],[18.700,73.725]];
+const AREAS=[['Pimpri-Chinchwad',18.640,73.805,1],['Pune',18.512,73.880,1],['Hinjawadi',18.598,73.712],['Wakad',18.598,73.762],['Baner',18.556,73.784],['Aundh',18.566,73.818],['Kothrud',18.497,73.808],['Deccan',18.512,73.847],['Camp',18.513,73.880],['Koregaon Park',18.537,73.897],['Viman Nagar',18.567,73.911],['Saswad',18.338,74.050],['Purandar',18.300,74.075],['Lohegaon',18.597,73.928],['Kondhwa',18.466,73.872],['Undri',18.452,73.935],['Pirangut',18.505,73.680],['Alandi',18.684,73.912],['Dehu Road',18.680,73.718],['Talawade',18.700,73.776],['Vishrantwadi',18.574,73.893],['Chikhali',18.688,73.830],['To Purandar IT park and airport',18.414,73.996,4],['Kharadi',18.553,73.945],['Wagholi',18.590,73.975],['Hadapsar',18.508,73.940],['Katraj',18.446,73.866],['Sinhagad Road',18.476,73.828],['Khadakwasla',18.433,73.778],['Bhosari',18.627,73.850],['Moshi',18.675,73.862],['Chakan',18.764,73.870],['Nigdi',18.664,73.776],['Khadki',18.566,73.850],['Loni Kalbhor',18.474,74.032],['Mula',18.573,73.796,2],['Mutha',18.488,73.818,2],['Mula-Mutha',18.538,73.925,2],['Pawana',18.632,73.775,2],['Katraj to Dehu Road bypass',18.530,73.768,3]];
+
+// build stations
+const byKey=new Map(),stations=[];
+// Purple goes underground after Range Hills: Shivaji Nagar to Katraj. Everything else is elevated.
+const UG={P:['Shivaji Nagar'],N1:['Airport Road','Pune Airport (Lohegaon)'],N5:['District Court','Lullanagar'],N6:['District Court','Sangamwadi']};
+for(const l of L){const u=UG[l.id],u0=u?l.s.findIndex(r=>r[0]===u[0]):1e9,u1=u&&u[1]?l.s.findIndex(r=>r[0]===u[1]):1e9;l.pts=l.s.map((r,i)=>{const ug=i>=u0&&i<=u1,k=r[2].toFixed(4)+','+r[3].toFixed(4);let s=byKey.get(k);if(!s){s={id:stations.length,en:r[0],mr:r[1],lat:r[2],lon:r[3],on:[]};byKey.set(k,s);stations.push(s)}s.on.push({l,st:r[4],date:r[5],conn:r[6],ug});if(ug)s.ug=1;return{s,st:r[4],ug}})}
+
+const on={P:1,A:1,K:1,O:1,F:1,N:1},sOn={open:1,uc:1,plan:1,need:1};let names=1;
+const svg=document.getElementById('map'),box=document.getElementById('mapbox'),info=document.getElementById('info');
+const CO=Math.cos(18.55*Math.PI/180);
+let W=0,H=0,cx=73.86,cy=18.56,sc=3000,sel=null;
+const px=(la,lo)=>[(lo-cx)*sc*CO+W/2,(cy-la)*sc+H/2];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const path=a=>a.map((p,i)=>(i?'L':'M')+px(p[0],p[1]).map(v=>v.toFixed(1)).join(' ')).join('');
+// #poster: a framed view of the core network for sharing as an image
+const POSTER=location.hash==='#poster';
+function fit(){const b=POSTER?[18.40,73.66,18.77,74.05]:[18.31,73.67,18.76,74.12];W=box.clientWidth;H=box.clientHeight;cx=(b[1]+b[3])/2;cy=(b[0]+b[2])/2;sc=Math.min(W/((b[3]-b[1])*CO),H/(b[2]-b[0]))*0.95;if(W<700&&!POSTER){cx=73.85;cy=18.55;sc*=1.5}draw()}
+function vis(st,l){return on[l.g]&&sOn[GRP[st]]}
+function draw(){
+  W=box.clientWidth;H=box.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const z=sc/3000;let o='<rect width="'+W+'" height="'+H+'" fill="var(--land)"/>';
+  HILLS.forEach((h,k)=>{const[x,y]=px(h[0],h[1]),ry=h[2]*sc,rx=h[3]*sc*CO,N=16,P=[];
+    // irregular hill outline: radius wobbles around the ellipse, smoothed with quadratic curves
+    for(let i=0;i<N;i++){const t=i/N*2*Math.PI,f=1+.16*Math.sin(3*t+k*1.7)+.09*Math.cos(5*t+k);P.push([x+rx*f*Math.cos(t),y+ry*f*Math.sin(t)])}
+    let d='';for(let i=0;i<N;i++){const p=P[i],q=P[(i+1)%N],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];d+=(i?'Q':'M'+((P[N-1][0]+p[0])/2).toFixed(1)+' '+((P[N-1][1]+p[1])/2).toFixed(1)+'Q')+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '+m[0].toFixed(1)+' '+m[1].toFixed(1)}
+    o+=`<path d="${d}Z" fill="var(--hill)" opacity=".85"/>`;if(h[4]&&z>=1.2)o+=`<text x="${x}" y="${y+4}" text-anchor="middle" fill="var(--area)" style="font:italic 500 11px Inter;opacity:.8">${esc(h[4])}</text>`})
+  {const[a,b]=RUNWAY.map(p=>px(p[0],p[1]));o+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="var(--area)" stroke-width="${Math.max(4,5*z)}" stroke-linecap="square" opacity=".55"/>`}
+  o+=`<path d="${path(ROAD)}" fill="none" stroke="var(--road)" stroke-width="${Math.min(7,Math.max(3,4*z))}" stroke-linecap="round"/>`;
+  for(const r of RIV)o+=`<path d="${path(r)}" fill="none" stroke="var(--river)" stroke-width="${Math.min(9,Math.max(3,5*z))}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for(const a of AREAS){const[x,y]=px(a[1],a[2]);const big=a[3]===1,riv=a[3]===2,rd=a[3]===3,arr=a[3]===4;
+    if(arr){if(POSTER&&on.N&&sOn.need)o+=`<text x="${x}" y="${y}" text-anchor="start" fill="${C.N}" style="font:700 14px Inter;paint-order:stroke;stroke:var(--land);stroke-width:4px">${esc(a[0])} &#8595;</text>`;continue}
+    if(!big&&!riv&&z<0.8)continue;
+    o+=`<text x="${x}" y="${y}" text-anchor="middle" fill="${riv?'var(--river)':'var(--area)'}" style="font:${big?'800 '+Math.min(30,16*z+6)+'px Archivo':(riv||rd?'italic 500 12px Inter':'600 12px Inter')};${big?'opacity:.55':''}">${esc(a[0])}</text>`}
+  // lines: casing then colour
+  const segs=[];
+  for(const l of L){for(let i=1;i<l.pts.length;i++){const a=l.pts[i-1],b=l.pts[i];const st=RANK[a.st]>=RANK[b.st]?a.st:b.st;if(!vis(st,l))continue;segs.push([l,a.s,b.s,st,b.ug&&(a.ug||l.id==='P')])}}
+  const w=Math.max(4,6*Math.sqrt(z));
+  for(const[l,a,b,st]of segs){const A=px(a.lat,a.lon),B=px(b.lat,b.lon);o+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--land)" stroke-width="${w+4}" stroke-linecap="round"/>`}
+  for(const[l,a,b,st,ug]of segs){const A=px(a.lat,a.lon),B=px(b.lat,b.lon),r=RANK[st];
+    const da=r===4?`stroke-dasharray="${w*2.4} ${w*0.9} ${w*0.5} ${w*0.9}"`:r===1?`stroke-dasharray="${w*1.6} ${w*1.1}"`:r>=2?`stroke-dasharray="1 ${w*1.4}"`:'';
+    o+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${l.c}" stroke-width="${ug?w*1.35:r===4?w*0.8:r>=2?w*0.9:w}" stroke-linecap="${ug&&r||r===4?'butt':'round'}" ${da} opacity="${r===3?.75:1}"/>`;
+    // underground: hollow line (coloured edges, pale centre), the usual tunnel convention
+    if(ug)o+=`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="var(--land)" stroke-width="${w*0.55}" stroke-linecap="round"/>`}
+  // stations
+  let lab='';
+  for(const s of stations){const v=s.on.filter(x=>vis(x.st,x.l));if(!v.length)continue;
+    const[x,y]=px(s.lat,s.lon);const best=v.reduce((m,x)=>RANK[x.st]<RANK[m.st]?x:m);const r0=RANK[best.st];
+    const lines=new Set(v.map(x=>x.l.g));const ix=lines.size>1;const rr=(ix?7:r0>=2?3.5:5)*Math.max(1,Math.sqrt(z)*.9);
+    const col=best.l.c,isSel=sel===s.id;
+    const R=rr+(isSel?3:0),shape=s.ug&&!ix?`rect data-id="${s.id}" x="${x-R}" y="${y-R}" width="${2*R}" height="${2*R}" rx="2"`:`circle data-id="${s.id}" cx="${x}" cy="${y}" r="${R}"`;
+    o+=`<${shape} fill="${r0>=2&&!ix?col:'var(--card)'}" stroke="${ix?'var(--ink)':col}" stroke-width="${ix?3:r0===1||best.st==='fill'?2:2.5}" ${best.st==='fill'||r0===1?'stroke-dasharray="3 2"':''} style="cursor:pointer"/>`;
+    o+=`<circle data-id="${s.id}" cx="${x}" cy="${y}" r="16" fill="transparent" style="cursor:pointer"/>`;
+    const end=v.some(x=>{const p=x.l.pts;return p[0].s===s||p[p.length-1].s===s});
+    if(isSel||names&&!(POSTER&&r0===2&&!end)||z>=2.2&&(r0<2||z>=3)||z>=1.1&&(ix||end&&r0<2)){
+      const pts=best.l.pts,i=pts.findIndex(p=>p.s===s),a=pts[Math.max(0,i-1)].s,b=pts[Math.min(pts.length-1,i+1)].s,A=px(a.lat,a.lon),B=px(b.lat,b.lon);
+      const hz=Math.abs(B[0]-A[0])>Math.abs(B[1]-A[1]),fs=z>=2.2?12:z>=1.4?11:10;
+      const pos=hz?`transform="translate(${x+3} ${y-rr-4}) rotate(-40)"`:`x="${x+rr+5}" y="${y+4}"`;
+      lab+=`<text ${pos} style="font:${ix||isSel||end?600:500} ${fs}px Inter;paint-order:stroke;stroke:var(--land);stroke-width:3.5px;stroke-linejoin:round" fill="var(--ink)" opacity="${r0>=2&&!isSel?.8:1}" pointer-events="none">${esc(s.en)}</text>`}}
+  svg.innerHTML=o+lab;
+}
+function show(s){sel=s.id;const v=s.on;
+  info.innerHTML=`<button class="x" aria-label="Close">&times;</button><h2>${esc(s.en)}</h2><div class="mr">${esc(s.mr)}</div><div>${v.map(x=>`<span class="chip" style="background:${x.l.c}">${esc(x.l.name)}</span>`).join('')}</div>${[...new Set(v.map(x=>x.l.note).filter(Boolean))].map(n=>`<p style="font-size:14px;margin:6px 0 8px">${esc(n)}</p>`).join('')}<dl>${v.map(x=>`<dt>Status</dt><dd>${esc(ST[x.st])}${v.length>1?' ('+esc(x.l.name.split(' (')[0])+')':''}</dd>${x.date?`<dt>${x.st==='open'?'Opened':'Timing'}</dt><dd>${esc(x.date)}</dd>`:''}<dt>Layout</dt><dd>${x.ug?'<b>Underground</b>':'Elevated'}${x.st==='need'?' (suggested)':''}${v.length>1?' ('+esc(x.l.name.split(' (')[0])+')':''}</dd>`).join('')}${[...new Set(v.map(x=>x.conn).filter(Boolean))].map(c=>`<dt>Connects</dt><dd>${esc(c)}</dd>`).join('')}</dl>`;
+  info.style.display='block';info.querySelector('.x').onclick=()=>{sel=null;info.style.display='none';draw()};draw()}
+function zoomAt(x,y,f){const lo=cx+(x-W/2)/(sc*CO),la=cy-(y-H/2)/sc;sc=Math.min(60000,Math.max(1200,sc*f));cx=lo-(x-W/2)/(sc*CO);cy=la+(y-H/2)/sc;draw()}
+// pointer handling
+const P=new Map();let moved=0,downId=null,pd=0;
+box.addEventListener('pointerdown',e=>{if(e.target.closest('.zoom,#info'))return;box.setPointerCapture(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);moved=0;downId=e.target.dataset?.id??null;if(P.size===2){const[a,b]=[...P.values()];pd=Math.hypot(a[0]-b[0],a[1]-b[1])}});
+box.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=P.get(e.pointerId),dx=e.clientX-p[0],dy=e.clientY-p[1];
+  if(P.size===1){moved+=Math.abs(dx)+Math.abs(dy);cx-=dx/(sc*CO);cy+=dy/sc;P.set(e.pointerId,[e.clientX,e.clientY]);draw()}
+  else{P.set(e.pointerId,[e.clientX,e.clientY]);const[a,b]=[...P.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]);const r=box.getBoundingClientRect();moved+=99;if(pd)zoomAt((a[0]+b[0])/2-r.left,(a[1]+b[1])/2-r.top,d/pd);pd=d}});
+const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);pd=0;if(!P.size&&moved<6&&downId!=null)show(stations[+downId])};
+box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+box.addEventListener('wheel',e=>{e.preventDefault();const r=box.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*0.0015))},{passive:false});
+document.getElementById('zi').onclick=()=>zoomAt(W/2,H/2,1.5);
+document.getElementById('zo').onclick=()=>zoomAt(W/2,H/2,1/1.5);
+document.getElementById('zf').onclick=fit;
+// side panel
+document.getElementById('lt').innerHTML=GROUPS.map(g=>`<label class="tog"><input type="checkbox" id="g${g[0]}" ${on[g[0]]?'checked':''}><span class="sw" style="background:${g[2]}"></span>${esc(g[1])}</label>`).join('');
+document.getElementById('stt').innerHTML=STATS.map(g=>`<label class="tog"><input type="checkbox" id="s${g[0]}" checked>${esc(g[1])}</label>`).join('')+'<label class="tog" style="margin-top:6px;border-top:1px solid var(--line);padding-top:6px"><input type="checkbox" id="names" checked>Show all station names</label>';
+document.getElementById('names').onchange=e=>{names=e.target.checked?1:0;draw()};
+for(const g of GROUPS)document.getElementById('g'+g[0]).onchange=e=>{on[g[0]]=e.target.checked?1:0;draw();find()};
+for(const g of STATS)document.getElementById('s'+g[0]).onchange=e=>{sOn[g[0]]=e.target.checked?1:0;draw();find()};
+const kv=(svgc,t)=>`<svg width="44" height="16" viewBox="0 0 44 16">${svgc}</svg><span>${t}</span>`;
+document.getElementById('key').innerHTML=[
+kv(`<line x1="2" y1="8" x2="42" y2="8" stroke="${C.P}" stroke-width="6" stroke-linecap="round"/><circle cx="22" cy="8" r="5" fill="var(--card)" stroke="${C.P}" stroke-width="2.5"/>`,'Operational track and station'),
+kv(`<line x1="2" y1="8" x2="42" y2="8" stroke="${C.P}" stroke-width="6" stroke-dasharray="9 6"/><circle cx="22" cy="8" r="5" fill="var(--card)" stroke="${C.P}" stroke-width="2" stroke-dasharray="3 2"/>`,'Under construction'),
+kv(`<line x1="2" y1="8" x2="42" y2="8" stroke="${C.O}" stroke-width="5" stroke-linecap="round" stroke-dasharray="1 8"/><circle cx="22" cy="8" r="3.5" fill="${C.O}"/>`,'Approved or proposed'),
+kv(`<line x1="2" y1="8" x2="42" y2="8" stroke="${C.P}" stroke-width="8"/><line x1="4" y1="8" x2="40" y2="8" stroke="var(--land)" stroke-width="3.3" stroke-linecap="round"/><rect x="17" y="3" width="10" height="10" rx="2" fill="var(--card)" stroke="${C.P}" stroke-width="2.5"/>`,'Underground track and station (square). All other track is elevated'),
+kv(`<circle cx="22" cy="8" r="6.5" fill="var(--card)" stroke="var(--ink)" stroke-width="3"/>`,'Interchange'),
+kv(`<line x1="2" y1="8" x2="42" y2="8" stroke="${C.N}" stroke-width="4.5" stroke-dasharray="13 5 3 5"/>`,'Needed link: proposed or under study, not approved. Route indicative'),
+kv(`<line x1="2" y1="8" x2="42" y2="8" stroke="var(--river)" stroke-width="5" stroke-linecap="round"/>`,'River'),
+kv(`<line x1="2" y1="8" x2="42" y2="8" stroke="var(--road)" stroke-width="5" stroke-linecap="round"/>`,'Katraj to Dehu Road bypass')].join('');
+const q=document.getElementById('q'),res=document.getElementById('res');
+function find(){const t=q.value.trim().toLowerCase();
+  const list=stations.filter(s=>s.on.some(x=>vis(x.st,x.l))&&(!t||s.en.toLowerCase().includes(t)||s.mr.includes(t)));
+  const shown=t?list:list.filter(s=>s.on.length>1||s.on.some(x=>{const p=x.l.pts;return(p[0].s===s||p[p.length-1].s===s)&&x.st==='open'}));
+  res.innerHTML=(t?'':'<li style="font-size:13px;color:var(--mute);padding:4px 0">Interchanges and open termini. Type to search all stations.</li>')+shown.slice(0,40).map(s=>`<li><button data-s="${s.id}"><span class="dot" style="background:${s.on[0].l.c}"></span>${esc(s.en)}<small>${esc(ST[s.on[0].st].split(' (')[0])}</small></button></li>`).join('')}
+q.addEventListener('input',find);
+res.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const s=stations[+b.dataset.s];cx=s.lon;cy=s.lat;sc=Math.max(sc,9000);show(s);box.scrollIntoView({behavior:'smooth',block:'nearest'})});
+const ro=new ResizeObserver(()=>draw());ro.observe(box);
+fit();find();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
