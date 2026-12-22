@@ -12,11 +12,14 @@ Altogether, a network of roughly 390 km.
 
 ## Interactive version
 
-`index.html` is an interactive version of the map on a real OpenStreetMap street map of Pune (CARTO light style; dark style in dark mode): pan, zoom, switch lines on and off, search for a station, and tap any station for its Marathi name, status, opening date, layout (elevated or underground) and connections. Open it in a browser, or turn on GitHub Pages for this repository to share it as a web page.
+Tip: add `#poster` to the page address (for example `.../pune-metro-map/#poster`) for a full-window view with bigger lines and every station named, ready for a screenshot.
+
+
+`index.html` is an interactive version of the map on a real OpenStreetMap street map of Pune (toned down so the lines stand out): pan, zoom, switch lines on and off, search for a station, and tap any station for its Marathi name, status, opening date, layout (elevated or underground) and connections. Open it in a browser, or turn on GitHub Pages for this repository to share it as a web page.
 
 ## Notes and sources
 
-- Street map in the interactive version: © OpenStreetMap contributors, © CARTO.
+- Street map in the interactive version: © OpenStreetMap contributors.
 - Station positions are approximate and placed by hand. Rivers, hills and roads are a simplified sketch, not a survey.
 - Municipal limits and ward boundaries: [DataMeet Municipal Spatial Data](https://github.com/datameet/Municipal_Spatial_Data). PMC 2022 electoral wards (MIT licence, traced by SeerMaps Technologies, commissioned by Nikhil VJ) and PCMC electoral wards (CC BY-SA 2.5 India, DataMeet Pune chapter). Simplified for display.
 - Running, under construction and approved lines: Wikipedia, "Pune Metro" (last edited 15 December 2026).

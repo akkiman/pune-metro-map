@@ -42,6 +42,9 @@ h1{font:800 clamp(28px,4.4vw,46px)/1.05 Inter,sans-serif;margin:0;letter-spacing
 .leaflet-tooltip.lbl{background:none;border:0;box-shadow:none;padding:0 0 0 2px;font:600 12px Inter,sans-serif;color:var(--ink);text-shadow:0 0 3px var(--halo),0 0 3px var(--halo),0 0 2px var(--halo)}
 .leaflet-tooltip.lbl::before{display:none}
 .leaflet-tooltip.lbl.dim{font-weight:500;opacity:.85}
+.poster .leaflet-tooltip.lbl{font-size:19px}.poster .leaflet-tooltip.lbl.dim{font-size:17px}
+.leaflet-tile-pane{filter:grayscale(.75) contrast(.88) brightness(1.06)}
+.darkmap .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) grayscale(.7) brightness(.85) contrast(.9)}
 .sq{border-radius:2px;background:#fff;box-sizing:border-box}
 button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -69,7 +72,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline
 </aside>
 </section>
 <footer class="wrap notes">
-<p>Line, station, status and date data come from the Wikipedia "Pune Metro" article you shared (last edited 15 December 2026). Station positions were placed by hand, so they are approximate. Street map: © OpenStreetMap contributors, © CARTO.</p>
+<p>Line, station, status and date data come from the Wikipedia "Pune Metro" article you shared (last edited 15 December 2026). Station positions were placed by hand, so they are approximate. Street map: © OpenStreetMap contributors.</p>
 <p>Underground or elevated: only the Purple Line goes underground. It ramps down after Range Hills and stays in tunnel through Shivaji Nagar, District Court, Kasba Peth, Mahatma Phule Mandai and Swargate, and the Katraj extension (Market Yard to Katraj) is underground too. At District Court the Purple platforms are underground, while the Aqua and Pink platforms are elevated. Every other station on every line is elevated.</p>
 <p>Needed links are drawn from public proposals and news reports, not approved plans, and their routes are indicative sketches. Sources: <a href="https://www.freepressjournal.in/pune/pune-airport-to-get-direct-metro-link-from-kalyani-nagar-proposal-moves-ahead">airport link from Kalyani Nagar</a>, <a href="https://www.thebridgechronicle.com/pune/pune-regional-rapid-train-purandar-airport-dive-ghat-twin-tunnels-dpr-agn97">Hadapsar to Purandar regional rapid train study</a>, <a href="https://www.thebridgechronicle.com/news/maharashtra/pune-maharashtra-govt-purandar-it-park-plan-hinjawadi-companies-agn97">Purandar IT park land</a>, <a href="https://www.punekarnews.in/pune-chandani-chowk-hinjewadi-metro-corridor-dpr-to-be-prepared-murlidhar-mohol-directs-officials/">Chandani Chowk to Hinjewadi DPR</a>, <a href="https://www.punenow.com/?p=43529">Katraj to Hinjewadi suggestion</a>, <a href="https://www.freepressjournal.in/pune/kondhwayewalewadi-may-get-20km-elevated-metro-extension-by-2030-31-surveys-underway">Kondhwa to Yewalewadi corridor</a>, <a href="https://punemetrorail.org/download/Draft%20Conprehensive%20Mobility%20Plan%20(CMP)%20of%20Pune%20Metropolitan%20Region.pdf">Comprehensive Mobility Plan (Alandi, Wakad to Shewalewadi)</a>, <a href="https://www.thebridgechronicle.com/pune/pune-pimpri-chinchwad-metro-phase-2-dpr-12937-crore-34-stations-45-3-km-agn97">Line 5 revised DPR and ring idea</a>, <a href="https://www.thebridgechronicle.com/news/pune-30-year-transport-plan-unveiled-10-new-metro-corridors-6000-new-buses-proposed">University Chowk to Dehu Road</a>, <a href="https://www.freepressjournal.in/pune/pune-multiple-metro-expansion-proposals-planned-as-maha-metro-prepares-for-new-routes">Vishrantwadi and Alandi Road demand</a>.</p>
 <p>Municipal limits and ward boundaries: <a href="https://github.com/datameet/Municipal_Spatial_Data">DataMeet Municipal Spatial Data</a> (PMC 2022 electoral wards, MIT licence, traced by SeerMaps for Nikhil VJ; PCMC electoral wards, CC BY-SA 2.5 India, DataMeet Pune chapter). Simplified for display.</p>
@@ -90,9 +93,14 @@ const on={P:1,A:1,K:1,O:1,F:1,N:1},sOn={open:1,uc:1,plan:1,need:1};let names=1,w
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const vis=(st,g)=>on[g]&&sOn[GRP[st]];
 const dark=document.documentElement.dataset.theme==='dark'||(document.documentElement.dataset.theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
-const map=L.map('map',{zoomSnap:.5,minZoom:9,maxZoom:18});
-map.fitBounds([[18.44,73.68],[18.67,74.03]]);
-L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`,{subdomains:'abcd',maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'}).addTo(map);
+// #poster: full-window map with larger lines and names, for exporting an image
+const POSTER=location.hash==='#poster',K=POSTER?1.7:1;
+if(POSTER){document.body.classList.add('poster');for(const e of document.querySelectorAll('header,aside,footer'))e.style.display='none';const w=document.getElementById('mapwrap');w.style.height='100vh';w.style.maxHeight='none';document.querySelector('.grid').style.gridTemplateColumns='1fr';document.querySelector('.grid').style.border='0'}
+const map=L.map('map',{zoomSnap:.25,minZoom:9,maxZoom:18,zoomControl:!POSTER});
+map.fitBounds(POSTER?[[18.405,73.665],[18.765,74.045]]:[[18.44,73.68],[18.67,74.03]],{padding:POSTER?[0,0]:[10,10]});
+// OpenStreetMap standard tiles (no key needed), muted with a CSS filter so the metro lines stand out
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);
+if(dark)document.getElementById('map').classList.add('darkmap');
 map.createPane('wards').style.zIndex=405;map.createPane('lines').style.zIndex=420;map.createPane('stn').style.zIndex=640;
 const land=dark?'#1b1f27':'#ffffff';
 const gW=L.layerGroup().addTo(map),gL=L.layerGroup().addTo(map),gS=L.layerGroup().addTo(map);
@@ -100,7 +108,7 @@ const R=L.svg({pane:'lines'}),RS=L.svg({pane:'stn'});
 function drawWards(){gW.clearLayers();if(!wardsOn)return;for(const r of D.wards.wards)L.polygon(r,{pane:'wards',color:dark?'#556':'#8a7f68',weight:.8,fill:false,opacity:.6,interactive:false}).addTo(gW);
   for(const[c,rs]of D.wards.outline)for(const r of rs)L.polygon(r,{pane:'wards',color:dark?'#889':'#6d6350',weight:2,dashArray:'6 4',fill:false,interactive:false}).addTo(gW)}
 function draw(){
-  gL.clearLayers();gS.clearLayers();const z=map.getZoom(),w=z>=14?7:z>=12.5?6:5;
+  gL.clearLayers();gS.clearLayers();const z=map.getZoom(),w=(z>=14?7:z>=12.5?6:5)*K;
   const segs=[];
   for(const l of D.lines)for(let i=1;i<l.pts.length;i++){const a=l.pts[i-1],b=l.pts[i];const st=RANK[a[1]]>=RANK[b[1]]?a[1]:b[1];if(!vis(st,l.g))continue;
     const ug=b[2]&&(a[2]||l.id==='P');segs.push([l,SS[a[0]],SS[b[0]],st,ug])}
@@ -116,12 +124,12 @@ function draw(){
     const best=v.reduce((m,x)=>RANK[x[1]]<RANK[m[1]]?x:m),r0=RANK[best[1]],col=LN[best[0]].c;
     const ix=new Set(v.map(x=>LN[x[0]].g)).size>1,isSel=sel===s.id;
     const end=v.some(x=>{const p=LN[x[0]].pts;return p[0][0]===s.id||p[p.length-1][0]===s.id});
-    const rad=(ix?7:r0>=2?4:5.5)*(z>=14?1.2:1)+(isSel?3:0);
+    const rad=(ix?7:r0>=2?4:5.5)*(z>=14?1.2:1)*K+(isSel?3:0);
     let m;
     if(s.ug&&!ix){const d=rad*2;m=L.marker([s.lat,s.lon],{pane:'stn',icon:L.divIcon({className:'',html:`<div class="sq" style="width:${d}px;height:${d}px;border:2.5px ${best[1]==='uc'?'dashed':'solid'} ${col}"></div>`,iconSize:[d,d]}),keyboard:false})}
     else m=L.circleMarker([s.lat,s.lon],{renderer:RS,radius:rad,color:ix?'#14161c':col,weight:ix?3:2.5,fillColor:r0>=2&&!ix?col:'#fff',fillOpacity:1,dashArray:(best[1]==='uc'||best[1]==='fill')&&!ix?'3 2':null});
     m.on('click',()=>show(s));
-    const lab=isSel||(names&&(z>=14||z>=13&&r0<4||z>=12&&(ix||end))||(!names&&z>=12&&ix&&r0===0)||(z>=11&&end&&r0===0));
+    const lab=POSTER?(r0!==2||end):isSel||(names&&(z>=14||z>=13&&r0<4||z>=12&&(ix||end))||(!names&&z>=12&&ix&&r0===0)||(z>=11&&end&&r0===0));
     if(lab)m.bindTooltip(esc(s.en),{permanent:true,direction:'right',offset:[rad+2,0],className:'lbl'+(r0>=2&&!isSel?' dim':''),interactive:false});
     m.addTo(gS)}
 }
