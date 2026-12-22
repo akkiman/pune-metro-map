@@ -17,6 +17,24 @@ A map of the Pune Metro as it stands in December 2026, plus the corridors the ci
 
 Altogether, a network of roughly 390 km.
 
+## Walking coverage
+
+![How much of Pune can walk to the metro](pune-metro-walking-coverage.png)
+
+Share of people within walking distance of a station (rough estimate, straight-line distance, each electoral ward counted as an equal share of people):
+
+| Network | Within 500 m | Within 1 km |
+|---|---|---|
+| Today | ~8% | ~20% |
+| When planned lines open | ~20% | ~46% |
+| With all needed lines | ~24% | ~61% |
+
+Putting every home within 500 m of a station would take roughly 1,050 stations across PMC and PCMC, about seven times this map. Metro alone cannot do it: the dense core should get closely spaced underground stations, and the rest needs feeder buses and safe walking routes. The interactive map has a "Walking coverage" switch to shade these zones.
+
+## Underground in the core
+
+Proposed rule: every new line runs underground inside the old city (within about 4 km of District Court) and on narrow, dense roads. On this map that covers the Green Line from Sangamwadi through District Court, Rasta Peth and Camp to Lullanagar, the Yellow Line from Symbiosis to SNDT, the Red ring from Sahakarnagar through Padmavati and Upper Indiranagar (VIT) to Kondhwa, the core of the approved Orange Line from Dandekar Bridge to Race Course, and the last stretch of the airport branch: about 22 km, roughly Rs 5,000 crore more than building those stretches elevated.
+
 ## Interactive version
 
 Includes a journey planner: search an address or drop pins A and B on the map, and it shows which lines to take, where to change, and the door-to-door time today, once planned lines open, and with the needed links, compared with peak-hour road time.
