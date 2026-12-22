@@ -14,9 +14,9 @@ A map of the Pune Metro as it stands in December 2026, plus the corridors the ci
   - **Extensions:** Aqua to Lohegaon airport and to Hinjawadi via Pirangut, and Line 5 (brown) via Talawade.
 
   Hollow lines are underground: about 59 km of the new metro, in the core.
-- **Regional rail (S-lines), like Germany's S-Bahn:** frequent commuter trains on railway corridors for the airport and distant talukas, separate from the metro. S1 Lonavala to Daund through Pune Junction, S2 rapid rail to the Purandar IT park and airport, S3 Chakan and Rajgurunagar on the new Pune to Ahilyanagar line, S4 Daund to Baramati.
+- **Regional rail (S-lines), like Germany's S-Bahn:** separate from the metro, for the airport and distant talukas. S1 Lonavala to Daund and S4 Daund to Baramati already run today, but infrequently; they need the approved third and fourth Pune to Lonavala tracks, suburban status and EMUs to Daund, and trains every 10 to 15 minutes. New: S2 rapid rail from Hadapsar to the Purandar IT park and airport, and S3 from Kasarwadi to Chakan and Rajgurunagar on the Railways' planned Pune to Ahilyanagar line.
 
-Altogether, roughly 360 km of metro and about 290 km of regional S-lines, mostly on existing railway track.
+Altogether, roughly 360 km of metro plus about 200 km of existing suburban railway to upgrade and about 70 km of new regional rail.
 
 ## Cost
 
