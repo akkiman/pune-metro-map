@@ -13,8 +13,8 @@ A map of the Pune Metro as it stands in December 2026, plus the corridors the ci
   - **Red Line:** an underground inner ring, proposed instead of the HCMTR elevated road, swinging through Sahakarnagar, Bibwewadi and Upper Indiranagar (VIT).
   - **Extensions:** Aqua to Lohegaon airport, carried on to Dhanori and Vishrantwadi, and to Hinjawadi via Pirangut, and Line 5 (brown) via Talawade.
 
-  Hollow lines are underground: about 62 km of the new metro, in the core.
-- **Regional rail (S-lines), like Germany's S-Bahn:** separate from the metro, for the airport and distant talukas. S1 Lonavala to Daund and S4 Daund to Baramati already run today, but infrequently; they need the approved third and fourth Pune to Lonavala tracks, suburban status and EMUs to Daund, and trains every 10 to 15 minutes. New: S2 rapid rail from Hadapsar to the Purandar IT park and airport, and S3 from Kasarwadi to Chakan and Rajgurunagar on the Railways' planned Pune to Ahilyanagar line.
+  Hollow lines are underground: about 101 km of the new metro, wherever a viaduct would mean demolitions.
+- **Regional rail (S-lines), like Germany's S-Bahn:** separate from the metro, for the airport and distant talukas. S1 Lonavala to Daund and S4 Daund to Baramati already run today, but infrequently; they need the approved third and fourth Pune to Lonavala tracks, suburban status and EMUs to Daund, and trains every 10 to 15 minutes. New: S2 rapid rail from Hadapsar to the Purandar IT park and airport, to be built before the airport opens (Navi Mumbai's airport opened without a metro link, and Bengaluru's has waited since 2008), and S3 from Kasarwadi to Chakan and Rajgurunagar on the Railways' planned Pune to Ahilyanagar line.
 
 Altogether, roughly 360 km of metro plus about 200 km of existing suburban railway to upgrade and about 65 km of new regional rail.
 
@@ -22,7 +22,7 @@ Altogether, roughly 360 km of metro plus about 200 km of existing suburban railw
 
 ![What it would cost](pune-metro-cost.png)
 
-About Rs 91,000 crore to build everything still missing, or roughly Rs 6,100 crore a year over 15 years. Elevated metro at Rs 300 crore/km (Pune's approved lines), underground at Rs 540 crore/km (Swargate to Katraj), regional rapid rail at Rs 370 crore/km (Delhi to Meerut). Rough estimates in today's prices, before land and escalation.
+About Rs 1.02 lakh crore to build everything still missing, or roughly Rs 6,800 crore a year over 15 years. Elevated metro at Rs 300 crore/km (Pune's approved lines), underground at Rs 540 crore/km (Swargate to Katraj), regional rapid rail at Rs 370 crore/km (Delhi to Meerut). Rough estimates in today's prices, before land and escalation.
 
 ## Walking coverage
 
@@ -38,9 +38,9 @@ Share of people within walking distance of a station (rough estimate, straight-l
 
 Putting every home within 500 m of a station would take roughly 1,050 stations across PMC and PCMC, about seven times this map. Metro alone cannot do it: the dense core should get closely spaced underground stations, and the rest needs feeder buses and safe walking routes. The interactive map has a "Walking coverage" switch to shade these zones.
 
-## Underground in the core
+## Underground, not demolitions
 
-Proposed rule: every new line runs underground inside the old city (within about 4 km of District Court) and on narrow, dense roads. On this map that covers the Green Line from Sangamwadi through District Court, Rasta Peth and Camp to Lullanagar, the Yellow Line from Symbiosis to SNDT, the whole Red ring (instead of the HCMTR elevated road), the core of the approved Orange Line from Dandekar Bridge to Race Course, and the last stretch of the airport branch: about 64 km including the Orange core.
+Proposed rule: go underground wherever a viaduct would mean pulling down buildings, which means the old city and every narrow, dense road. Elevated only where there is room, such as the bypass, highways and wide BRTS roads. On this map that covers the whole Red ring (instead of the HCMTR elevated road), the Green Line from Dighi to Kondhwa Budruk and its NIBM branch, the Yellow Line from Sangvi Phata to SNDT, the whole airport branch, the Blue Line from Katraj to Undri, and on the approved Orange Line, P L Deshpande Udyan to Fatimanagar and Karve Nagar to SNDT: about 101 km of the new metro plus 11 km of the Orange Line. Tunnelling costs more (about Rs 540 crore/km against Rs 300) but saves homes, shops and heritage frontage, and the land and compensation that a viaduct needs.
 
 ## Interactive version
 
