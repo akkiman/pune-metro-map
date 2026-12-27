@@ -12,12 +12,13 @@ A map of the Pune Metro as it stands in December 2026, plus the corridors the ci
   - **Yellow Line:** Gahunje, Dehu Road, Ravet, then down the Aundh-Ravet BRTS road (Dange Chowk, Kalewadi Phata, Jagtap Dairy, Rakshak Chowk, Sangvi Phata) to Aundh, University Chowk, SB Road and Law College Road to SNDT. Its trains run on over the approved Orange 4A and Orange Line through Karve Nagar, Warje and Dhayari Phata to Nanded City, with no new track (drawn as a thin yellow line on the Orange).
   - **Green Line:** from Chakan and the Chakan MIDC through Kelgaon to Alandi, down Alandi Road (Charholi Phata, Dighi, Kalas) to Vishrantwadi and District Court, then under the east peths (Rasta Peth, Nana Peth, Bhawani Peth) to Swargate. One train from the city to Chakan's factories.
   - **Blue Line:** a southern arc. Balewadi Phata down the western bypass to Chandani Chowk and Warje, then Dhayari Phata (one stop from Nanded City), Dhayari Gaon, Narhe and Ambegaon Budruk to Katraj, under Kondhwa Budruk to Undri, and on through Handewadi to Hadapsar (Sasvad Road station).
-  - **Red Line:** an underground inner ring, proposed instead of the HCMTR elevated road, through Aundh, Pashan, Kothrud, Vadgaon Budruk, Dhankawadi, Padmavati, Upper Indiranagar (VIT), Kondhwa, Wanowrie, Mundhwa, Wadgaon Sheri, Kalyani Nagar, Vishrantwadi and Khadki.
+  - **Red Line:** an underground inner ring, proposed instead of the HCMTR elevated road, through Aundh (Yellow and Pink lines), Pashan, Kothrud, Vadgaon Budruk, Dhankawadi, Padmavati, Upper Indiranagar (VIT), Kondhwa, Lullanagar (Pink Line), Wanowrie, Mundhwa, Wadgaon Sheri, Kalyani Nagar, Vishrantwadi and Khadki.
   - **Airport Line (grey), both airports:** Lohegaon airport, Airport Road, Kalyani Nagar, Koregaon Park, Pune Railway Station, Race Course, Wanowrie and Hadapsar, then fast with few stops through Dive Ghat to the Purandar IT park, Saswad and Purandar airport. The Purandar section is built first, before the airport opens.
-  - **Magenta Line:** Hinjawadi to Chakan, linking the IT parks and the auto belt: Hinjawadi Phase 2, Marunji, Punawale, Akurdi, Bhakti Shakti, Talawade and its IT park, Mahalunge, Chakan MIDC and Chakan (long term).
+  - **Magenta Line:** Hinjawadi to Chakan, linking the IT parks and the auto belt: Hinjawadi Phase 2, Marunji, Punawale, Walhekarwadi (Yellow Line), Akurdi, Bhakti Shakti, Talawade and its IT park, Mahalunge, Chakan MIDC and Chakan (long term).
 
   Hollow lines are underground: about 111 km of the new metro, wherever a viaduct would mean demolitions or taking defence land.
-- **Regional rail (S-lines), like Germany's S-Bahn:** separate from the metro, for the airport and distant talukas. S1 Lonavala to Daund and S4 Daund to Baramati already run today, but infrequently; they need the approved third and fourth Pune to Lonavala tracks, suburban status and EMUs to Daund, and trains every 10 to 15 minutes. New: S2, the existing Pune to Miraj railway upgraded for fast trains with a station at Purandar airport, linking the airport and Pune to Satara, Kolhapur and Sangli; S5, a new link from Purandar airport to the Solapur line at Kedgaon; and S3 from Kasarwadi to Chakan and Rajgurunagar on the Railways' planned Pune to Ahilyanagar line.
+- **Regional rail (S-lines), like Germany's S-Bahn:** separate from the metro, for the airport and distant talukas. S1 Lonavala to Daund and S4 Daund to Baramati already run today, but infrequently; they need the approved third and fourth Pune to Lonavala tracks, suburban status and EMUs to Daund, and trains every 10 to 15 minutes. New: S3 from Kasarwadi to Chakan and Rajgurunagar on the Railways' planned Pune to Ahilyanagar line.
+- **High-speed rail (navy):** the Pune to Miraj railway rebuilt for high-speed trains, with a station at Purandar airport, linking Pune and the airport to Satara, Kolhapur and Sangli; and a new high-speed link from Purandar airport to the Solapur line at Kedgaon, on through Daund towards Solapur.
 
 Altogether, roughly 425 km of metro plus about 200 km of existing suburban railway to upgrade and about 75 km of new or upgraded intercity rail.
 
@@ -38,7 +39,7 @@ That is about 15 km of new metro a year from now to 2050.
 
 ![What it would cost](pune-metro-cost.png)
 
-About Rs 1.1 lakh crore to build everything still missing, or roughly Rs 4,600 crore a year from now to 2050. Railway upgrades (S2 to Satara and Kolhapur, S5 to the Solapur line) are for Indian Railways and not counted. Elevated metro at Rs 300 crore/km (Pune's approved lines), underground at Rs 540 crore/km (Swargate to Katraj), regional rapid rail at Rs 370 crore/km (Delhi to Meerut). Rough estimates in today's prices, before land and escalation.
+About Rs 1.1 lakh crore to build everything still missing, or roughly Rs 4,600 crore a year from now to 2050. High-speed rail and railway upgrades are for Indian Railways and not counted. Elevated metro at Rs 300 crore/km (Pune's approved lines), underground at Rs 540 crore/km (Swargate to Katraj), regional rapid rail at Rs 370 crore/km (Delhi to Meerut). Rough estimates in today's prices, before land and escalation.
 
 ## Walking coverage
 
